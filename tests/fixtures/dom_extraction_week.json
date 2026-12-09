@@ -1,0 +1,63 @@
+{
+  "url": "https://example.invalid/groepslesrooster",
+  "dateHeaders": [
+    {"text": "maandag 7 december", "day": 7, "month": "december", "y": 100},
+    {"text": "dinsdag 8 december", "day": 8, "month": "december", "y": 500}
+  ],
+  "results": [
+    {
+      "text": "07:00 - 07:45\nYoga\n45 min Anna",
+      "timeStart": "07:00",
+      "timeEnd": "07:45",
+      "afterTime": "Yoga\n45 min Anna",
+      "y": 50,
+      "tag": "LI",
+      "classes": "lesson-row"
+    },
+    {
+      "text": "08:00 - 09:00\nBodyPump\n60 min Conny Zaal 1",
+      "timeStart": "08:00",
+      "timeEnd": "09:00",
+      "afterTime": "BodyPump\n60 min Conny Zaal 1",
+      "y": 150,
+      "tag": "LI",
+      "classes": "lesson-row"
+    },
+    {
+      "text": "08:00 - 09:00\nBodyPump\n60 min Conny Zaal 1\n09:15 - 10:00\nZumba\n45 min Marian Studio 2",
+      "timeStart": "08:00",
+      "timeEnd": "09:00",
+      "afterTime": "BodyPump\n60 min Conny Zaal 1\n09:15 - 10:00\nZumba\n45 min Marian Studio 2",
+      "y": 150,
+      "tag": "UL",
+      "classes": "lesson-list"
+    },
+    {
+      "text": "09:15 - 10:00\nZumba\n45 min Marian Studio 2",
+      "timeStart": "09:15",
+      "timeEnd": "10:00",
+      "afterTime": "Zumba\n45 min Marian Studio 2",
+      "y": 250,
+      "tag": "LI",
+      "classes": "lesson-row"
+    },
+    {
+      "text": "19:00 - 19:45\nSuperCycle\n45 min Kees SuperCycle Zaal",
+      "timeStart": "19:00",
+      "timeEnd": "19:45",
+      "afterTime": "SuperCycle\n45 min Kees SuperCycle Zaal",
+      "y": 550,
+      "tag": "LI",
+      "classes": "lesson-row"
+    },
+    {
+      "text": "20:00 - 21:00\nHIIT",
+      "timeStart": "20:00",
+      "timeEnd": "21:00",
+      "afterTime": "HIIT",
+      "y": 600,
+      "tag": "LI",
+      "classes": "lesson-row"
+    }
+  ]
+}

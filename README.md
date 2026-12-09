@@ -37,13 +37,50 @@ cp .env.example .env
 docker compose up -d
 ```
 
-**Without Docker:**
+**Without Docker** (Python 3.11+):
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install .
 playwright install chromium
 sportcity-bot
 ```
+
+The bot reads `.env` from the **current working directory** and also writes
+`watchlist.json` and `seen_lessons.json` there, so run it from the repo root
+(or wherever you keep your `.env`).
+
+**Debug a single scrape (no Telegram messages are sent):**
+
+```bash
+python -m sportcity_bot.debug_scrape            # uses SPORTCITY_SCHEDULE_URL default
+python -m sportcity_bot.debug_scrape <URL>      # or a specific club schedule page
+```
+
+This hits the real schedule page, prints the parsed lessons, and saves
+screenshots and the raw extraction JSON to `$TMPDIR/sportcity_debug/`. It still
+needs `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` set (any placeholder works)
+because the settings object requires them.
+
+## Development
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
+The test suite is fully offline: scraping and Telegram are replaced with fakes,
+parsers run against saved fixtures in `tests/fixtures/`, outbound sockets are
+blocked, and dummy credentials are injected in `tests/conftest.py`. You don't
+need a `.env` file or Playwright browsers to run it.
+
+A ready-made GitHub Actions workflow that runs the same `pytest` command on
+Python 3.11–3.13 lives in `ci/tests.yml`. To enable it, move it into place:
+`git mv ci/tests.yml .github/workflows/tests.yml` (pushing workflow files needs
+a token with the `workflow` scope).
 
 ## Configuration
 
@@ -53,14 +90,19 @@ sportcity-bot
 | `TELEGRAM_CHAT_ID` | Your Telegram chat ID | (required) |
 | `SPORTCITY_SCHEDULE_URL` | Schedule page URL | Leidsche Rijn Sportpark |
 | `POLL_INTERVAL_SECONDS` | Check interval in seconds | 300 |
-| `LESSON_FILTER` | Comma-separated lesson names to watch | (all lessons) |
-| `SPORTCITY_EMAIL` | SportCity login email (Phase 2) | |
-| `SPORTCITY_PASSWORD` | SportCity login password (Phase 2) | |
+| `WEEKS_AHEAD` | Extra weeks to scrape beyond the current one | 3 |
+| `SPORTCITY_EMAIL` | SportCity login email (enables the authenticated schedule API) | |
+| `SPORTCITY_PASSWORD` | SportCity login password | |
+
+Which lessons to watch is no longer an env var: pick them in Telegram (see
+below). The choice is stored in `watchlist.json`.
 
 ## Bot commands
 
-- `/start` — Verify the bot is running
-- `/status` — Check last scrape results
+- `/start` or `/help` (or any text message) — Open the button menu
+  (*Add lessons*, *Settings*, *Status*)
+- `/watch <name>` — Watch lessons whose name contains `<name>` (case-insensitive)
+- `/unwatch <name>` — Stop watching `<name>`
 
 ## Phase 2 roadmap
 
