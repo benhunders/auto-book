@@ -1,0 +1,46 @@
+[
+  {
+    "name": "BodyPump",
+    "startDate": "2026-12-10T18:00:00",
+    "endDate": "2026-12-10T18:55:00",
+    "instructorName": "Conny",
+    "roomName": "Zaal 1",
+    "capacity": 20,
+    "bookedCount": 20
+  },
+  {
+    "className": "Zumba",
+    "startDate": "2026-12-11T09:00:00Z",
+    "endDate": "2026-12-11T09:45:00Z",
+    "instructor": "Marian",
+    "room": "Studio 2",
+    "maxParticipants": 15,
+    "participantsCount": 3
+  },
+  {
+    "title": "Yoga",
+    "startDate": "2026-12-12T10:00:00",
+    "endDate": "2026-12-12T11:00:00",
+    "capacity": 10,
+    "bookedCount": 2,
+    "isBookable": false
+  },
+  {
+    "name": "BodyPump",
+    "startDate": "2026-12-10T18:00:00",
+    "endDate": "2026-12-10T18:55:00",
+    "instructorName": "Conny",
+    "roomName": "Zaal 1",
+    "capacity": 20,
+    "bookedCount": 5
+  },
+  {
+    "name": "Mystery"
+  },
+  "not-a-class-object",
+  {
+    "name": "Broken",
+    "startDate": "not-a-date-at-all",
+    "capacity": "lots"
+  }
+]
